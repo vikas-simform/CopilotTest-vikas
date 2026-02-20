@@ -9,7 +9,8 @@ export const createTask = (
   next: NextFunction,
 ): void => {
   try {
-    const { title, description, dueDate, priority }: CreateTaskRequest = req.body;
+    const { title, description, dueDate, priority }: CreateTaskRequest =
+      req.body;
 
     // Validation is handled by middleware
     const task = taskStore.create(title, description, dueDate, priority);

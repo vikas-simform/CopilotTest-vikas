@@ -20,7 +20,7 @@ A simple Task Management REST API built with Node.js, Express, and TypeScript us
 ```
 src/
 ├── app.ts                 # Express app configuration
-├── server.ts             # Server entry point  
+├── server.ts             # Server entry point
 ├── models/
 │   └── task.model.ts     # Task interface and types
 ├── store/
@@ -67,6 +67,7 @@ Base URL: `http://localhost:3000/api`
 Create a new task.
 
 **Request Body:**
+
 ```json
 {
   "title": "Complete project documentation",
@@ -77,6 +78,7 @@ Create a new task.
 ```
 
 **Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -93,28 +95,28 @@ Create a new task.
 ```
 
 **Error (400 Bad Request) - High Priority Validation:**
+
 ```json
 {
   "message": "Validation failed",
-  "errors": [
-    "High priority tasks must have a due date within 7 days"
-  ]
+  "errors": ["High priority tasks must have a due date within 7 days"]
 }
 ```
 
 ### 2. Get All Tasks
 
-**GET** `/api/tasks` 
+**GET** `/api/tasks`
 
 Retrieve all tasks sorted by due date in ascending order. Tasks without due dates appear at the end.
 
 **Response (200 OK):**
+
 ```json
 {
   "success": true,
   "data": [
     {
-      "id": "task_2", 
+      "id": "task_2",
       "title": "Urgent bug fix",
       "description": "Fix critical authentication bug",
       "completed": false,
@@ -150,13 +152,14 @@ Retrieve all tasks sorted by due date in ascending order. Tasks without due date
 Retrieve a specific task by its ID.
 
 **Response (200 OK):**
+
 ```json
 {
   "success": true,
   "data": {
     "id": "task_1",
     "title": "Complete project documentation",
-    "description": "Write comprehensive API documentation", 
+    "description": "Write comprehensive API documentation",
     "completed": false,
     "createdAt": "2026-02-20T10:30:00.000Z"
   }
@@ -164,6 +167,7 @@ Retrieve a specific task by its ID.
 ```
 
 **Error (404 Not Found):**
+
 ```json
 {
   "error": {
@@ -180,23 +184,25 @@ Retrieve a specific task by its ID.
 Update an existing task. All fields are optional. **Note: Completed tasks cannot be modified.**
 
 **Request Body:**
+
 ```json
 {
   "title": "Updated task title",
   "description": "Updated description",
   "priority": "medium",
-  "completed": true  
+  "completed": true
 }
 ```
 
 **Response (200 OK):**
+
 ```json
 {
   "success": true,
   "data": {
     "id": "task_1",
     "title": "Updated task title",
-    "description": "Updated description", 
+    "description": "Updated description",
     "completed": true,
     "priority": "medium",
     "createdAt": "2026-02-20T10:30:00.000Z"
@@ -205,6 +211,7 @@ Update an existing task. All fields are optional. **Note: Completed tasks cannot
 ```
 
 **Error (400 Bad Request) - Completed Task:**
+
 ```json
 {
   "error": {
@@ -215,6 +222,7 @@ Update an existing task. All fields are optional. **Note: Completed tasks cannot
 ```
 
 **Error (404 Not Found):**
+
 ```json
 {
   "error": {
@@ -225,6 +233,7 @@ Update an existing task. All fields are optional. **Note: Completed tasks cannot
 ```
 
 **Error (400 Bad Request):**
+
 ```json
 {
   "error": {
@@ -234,13 +243,14 @@ Update an existing task. All fields are optional. **Note: Completed tasks cannot
 }
 ```
 
-### 5. Delete Task  
+### 5. Delete Task
 
 **DELETE** `/api/tasks/:id`
 
 Delete a task by its ID.
 
 **Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -249,10 +259,11 @@ Delete a task by its ID.
 ```
 
 **Error (404 Not Found):**
+
 ```json
 {
   "error": {
-    "message": "Task not found", 
+    "message": "Task not found",
     "statusCode": 404
   }
 }
@@ -262,13 +273,13 @@ Delete a task by its ID.
 
 ```typescript
 interface Task {
-  id: string;              // Auto-generated unique identifier
-  title: string;           // Required field (3-100 characters)
-  description?: string;    // Optional field (max 500 characters)
-  completed: boolean;      // Default: false
-  priority?: "low" | "medium" | "high";  // Optional priority level
-  dueDate?: Date;          // Optional due date (ISO string format)
-  createdAt: Date;         // Auto-generated timestamp
+  id: string; // Auto-generated unique identifier
+  title: string; // Required field (3-100 characters)
+  description?: string; // Optional field (max 500 characters)
+  completed: boolean; // Default: false
+  priority?: "low" | "medium" | "high"; // Optional priority level
+  dueDate?: Date; // Optional due date (ISO string format)
+  createdAt: Date; // Auto-generated timestamp
 }
 ```
 
@@ -276,7 +287,7 @@ interface Task {
 
 - **Priority Values**: `"low"`, `"medium"`, `"high"` (optional)
 - **High Priority Constraint**: When priority is set to `"high"`:
-  - `dueDate` must be provided  
+  - `dueDate` must be provided
   - `dueDate` must be within 7 days from the current date
   - Validation error returned if due date is more than 7 days ahead
 
@@ -295,6 +306,7 @@ interface Task {
 ## Example Usage with cURL
 
 ### Create a new task
+
 ```bash
 curl -X POST http://localhost:3000/api/tasks \
   -H "Content-Type: application/json" \
@@ -302,23 +314,27 @@ curl -X POST http://localhost:3000/api/tasks \
 ```
 
 ### Create a high priority task (with due date constraint)
+
 ```bash
 curl -X POST http://localhost:3000/api/tasks \
   -H "Content-Type: application/json" \
   -d '{"title": "Fix critical bug", "description": "Urgent production issue", "priority": "high", "dueDate": "2026-02-25T00:00:00.000Z"}'
 ```
 
-### Get all tasks  
+### Get all tasks
+
 ```bash
 curl http://localhost:3000/api/tasks
 ```
 
 ### Get specific task
+
 ```bash
 curl http://localhost:3000/api/tasks/task_1
 ```
 
 ### Update a task
+
 ```bash
 curl -X PUT http://localhost:3000/api/tasks/task_1 \
   -H "Content-Type: application/json" \
@@ -326,6 +342,7 @@ curl -X PUT http://localhost:3000/api/tasks/task_1 \
 ```
 
 ### Delete a task
+
 ```bash
 curl -X DELETE http://localhost:3000/api/tasks/task_1
 ```
@@ -337,6 +354,7 @@ curl -X DELETE http://localhost:3000/api/tasks/task_1
 Check if the API is running.
 
 **Response:**
+
 ```json
 {
   "status": "ok"
@@ -381,6 +399,7 @@ backend/
 ## Environment Variables
 
 The `.env` file contains:
+
 ```
 PORT=3000
 ```
@@ -396,6 +415,7 @@ You can modify the port if needed.
 ## For Backend-Only Candidates
 
 You will implement the task management API in this backend. Focus on:
+
 - Creating proper API endpoints in `routes/`
 - Implementing controllers in `controllers/`
 - Adding data models/interfaces in `models/`
@@ -405,6 +425,7 @@ You will implement the task management API in this backend. Focus on:
 ## For Full-Stack Candidates
 
 This backend will serve as the API for your Angular frontend. Make sure to:
+
 - Enable CORS if needed
 - Test endpoints before integrating with frontend
 - Follow RESTful conventions

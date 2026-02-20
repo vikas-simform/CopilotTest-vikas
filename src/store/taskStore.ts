@@ -10,7 +10,12 @@ class TaskStore {
   }
 
   // Create a new task
-  create(title: string, description?: string, dueDate?: string, priority?: "low" | "medium" | "high"): Task {
+  create(
+    title: string,
+    description?: string,
+    dueDate?: string,
+    priority?: "low" | "medium" | "high",
+  ): Task {
     const task: Task = {
       id: this.generateId(),
       title,
@@ -28,7 +33,7 @@ class TaskStore {
   // Get all tasks
   getAll(): Task[] {
     const tasks = [...this.tasks];
-    
+
     // Sort by dueDate in ascending order (tasks without dueDate appear at the end)
     return tasks.sort((a, b) => {
       if (!a.dueDate && !b.dueDate) return 0;

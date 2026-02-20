@@ -47,29 +47,38 @@ export const validateCreateTask = [
     .withMessage("Priority must be 'low', 'medium', or 'high'"),
 
   // Custom validation for high priority tasks
-  body()
-    .custom((value, { req }) => {
-      if (req.body.priority === "high") {
-        if (!req.body.dueDate) {
-          throw new Error("High priority tasks must have a due date within 7 days");
-        }
-        
-        const dueDate = new Date(req.body.dueDate);
-        const now = new Date();
-        const sevenDaysFromNow = new Date();
-        sevenDaysFromNow.setDate(now.getDate() + 7);
-        
-        if (dueDate > sevenDaysFromNow) {
-          throw new Error("High priority tasks must have a due date within 7 days");
-        }
+  body().custom((value, { req }) => {
+    if (req.body.priority === "high") {
+      if (!req.body.dueDate) {
+        throw new Error(
+          "High priority tasks must have a due date within 7 days",
+        );
       }
-      return true;
-    }),
+
+      const dueDate = new Date(req.body.dueDate);
+      const now = new Date();
+      const sevenDaysFromNow = new Date();
+      sevenDaysFromNow.setDate(now.getDate() + 7);
+
+      if (dueDate > sevenDaysFromNow) {
+        throw new Error(
+          "High priority tasks must have a due date within 7 days",
+        );
+      }
+    }
+    return true;
+  }),
 
   // Remove unknown fields and handle validation errors
   (req: Request, res: Response, next: NextFunction) => {
     // Sanitize request body - remove unknown fields
-    const allowedFields = ["title", "description", "completed", "priority", "dueDate"];
+    const allowedFields = [
+      "title",
+      "description",
+      "completed",
+      "priority",
+      "dueDate",
+    ];
     const sanitizedBody: any = {};
 
     allowedFields.forEach((field) => {
@@ -144,29 +153,38 @@ export const validateUpdateTask = [
     .withMessage("Priority must be 'low', 'medium', or 'high'"),
 
   // Custom validation for high priority tasks
-  body()
-    .custom((value, { req }) => {
-      if (req.body.priority === "high") {
-        if (!req.body.dueDate) {
-          throw new Error("High priority tasks must have a due date within 7 days");
-        }
-        
-        const dueDate = new Date(req.body.dueDate);
-        const now = new Date();
-        const sevenDaysFromNow = new Date();
-        sevenDaysFromNow.setDate(now.getDate() + 7);
-        
-        if (dueDate > sevenDaysFromNow) {
-          throw new Error("High priority tasks must have a due date within 7 days");
-        }
+  body().custom((value, { req }) => {
+    if (req.body.priority === "high") {
+      if (!req.body.dueDate) {
+        throw new Error(
+          "High priority tasks must have a due date within 7 days",
+        );
       }
-      return true;
-    }),
+
+      const dueDate = new Date(req.body.dueDate);
+      const now = new Date();
+      const sevenDaysFromNow = new Date();
+      sevenDaysFromNow.setDate(now.getDate() + 7);
+
+      if (dueDate > sevenDaysFromNow) {
+        throw new Error(
+          "High priority tasks must have a due date within 7 days",
+        );
+      }
+    }
+    return true;
+  }),
 
   // Remove unknown fields and handle validation errors
   (req: Request, res: Response, next: NextFunction) => {
     // Sanitize request body - remove unknown fields
-    const allowedFields = ["title", "description", "completed", "priority", "dueDate"];
+    const allowedFields = [
+      "title",
+      "description",
+      "completed",
+      "priority",
+      "dueDate",
+    ];
     const sanitizedBody: any = {};
 
     allowedFields.forEach((field) => {
